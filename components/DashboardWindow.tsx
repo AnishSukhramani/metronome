@@ -28,15 +28,14 @@ export function DashboardWindow() {
         </ul>
         <div className={styles.detail}>
           <p className={styles.detailName}>Ramesh Patel</p>
-          <p className={styles.detailMeta}>Today, 10:42 am · Gujarati · 1m 12s</p>
+          <p className={styles.detailMeta}>10:42 am, in Gujarati, 1 min 12 sec</p>
           <p className={styles.summary}>Ramesh wanted a haircut tomorrow evening. Booked for 5:30 pm and sent a WhatsApp confirmation.</p>
           <div className={styles.bookingCard}>
-            <b>Haircut</b>
-            <span>Sat, 5:30 pm</span>
+            <p><b>Haircut</b>Sat, 5:30 pm</p>
             <span className={styles.paid}><CheckIcon />WhatsApp sent</span>
           </div>
-          <div className={`${styles.bubble} ${styles.caller}`}><span className="gu">કાલે સાંજે haircut માટે slot છે?</span></div>
-          <div className={`${styles.bubble} ${styles.agent}`}><span className="gu">હા, સાડા પાંચ વાગ્યે free છે.</span></div>
+          <div className={`${styles.bubble} ${styles.caller}`}><span className="gu">કાલે સાંજે haircut માટે slot&nbsp;છે?</span></div>
+          <div className={`${styles.bubble} ${styles.agent}`}><span className="gu">હા, સાડા પાંચ વાગ્યે free&nbsp;છે.</span></div>
         </div>
       </div>
     </div>
@@ -64,13 +63,12 @@ export function TodayWindow() {
 export function NotifyWindow() {
   return (
     <div className={`${styles.window} ${styles.notify}`} aria-hidden>
-      <div className={styles.notifyHead}>
-        <span className={styles.appIcon}><WhatsAppIcon /></span>
-        <span>WhatsApp</span>
-        <span className={styles.now}>now</span>
+      <span className={styles.appIcon}><WhatsAppIcon /></span>
+      <div>
+        <p className={styles.notifyHead}><span>WhatsApp</span><span>now</span></p>
+        <p className={styles.notifyTitle}>Metronome</p>
+        <p className={styles.notifyText}>New booking: Ramesh Patel, haircut, Sat 5:30 pm. The customer has their confirmation.</p>
       </div>
-      <p className={styles.notifyTitle}>Metronome</p>
-      <p className={styles.notifyText}>New booking: Ramesh Patel, haircut, Sat 5:30 pm. The customer has their confirmation.</p>
     </div>
   );
 }

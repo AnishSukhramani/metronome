@@ -3,6 +3,7 @@ export const site = {
   tagline: "Never miss a business call",
   city: "Vadodara, Gujarat",
   demoUrl: "",
+  sampleCalls: true, // false hides the "Hear Metronome answer" section
   whatsapp: {
     number: "919173162407",
     text: "Hi Metronome, I'd like a free demo for my business.",

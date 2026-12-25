@@ -39,3 +39,6 @@ export const SparkIcon = ({ className }: P) => (
 export const CheckIcon = ({ className }: P) => (
   <svg className={className} {...base} width="14" height="14" strokeWidth={2}><path d="m5 12 4.5 4.5L19 7" /></svg>
 );
+export const ChevronIcon = ({ className }: P) => (
+  <svg className={className} {...base} strokeWidth={2.4}><path d="m9.5 5.5 6.5 6.5-6.5 6.5" /></svg>
+);

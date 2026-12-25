@@ -30,8 +30,12 @@ Voice: plain, short, warm and local. Avoid jargon such as "LLM", "agentic" or "w
 | muted | #5E6658 | secondary text on light bands (6.0:1) |
 | hairline | #ECE3D1 | 1px dividers on white |
 
-- **Radii:** buttons and chips 999px; product windows 14px; painted panels 24px on desktop, 18px on mobile.
-- **Window shadow:** `inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(31,39,27,.12), 0 24px 60px -20px rgba(31,39,27,.45)`.
+- **Buttons:** two kinds, one light from the top left. Both live in `app/globals.css`.
+  - **Main action:** `.raised`. Solid canvas green (cream on the green bands, `.raised-cream .raised-on-green`), standing up from the surface.
+  - **Everything else:** `.soft`. No fill and no outline. It is pressed into whatever it sits on and drawn only with light and shade. Add `.soft-green` on the green bands.
+  - Add `.raised-small` or `.soft-small` for buttons under 52px. Never put two raised buttons side by side.
+- **Radii:** buttons and chips 999px; cards 28px; product windows 18px; painted panels 24px on desktop, 18px on mobile.
+- **Window shadow:** a 0.5px dark hairline, then `0 2px 8px` at 18% and `0 36px 72px -24px` at 60%, all in rgb(16, 21, 13).
 - **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 72, 96, 128.
 - **Section padding:** 72px mobile, 128px desktop.
 - **Gutters:** 20px mobile, 32px tablet, 48px desktop.
@@ -40,24 +44,34 @@ Voice: plain, short, warm and local. Avoid jargon such as "LLM", "agentic" or "w
 
 ## 3. Type
 
-- **Wordmark:** the exact blackletter "Metronome" outlines lifted from the card PDF (`design/brand/wordmark.svg`). Use it inline with `fill="currentColor"`. It is for the logo only, never for text.
-- **Display:** EB Garamond, variable, normal and italic. Weight 400 for display sizes, 500 for small headings.
-- **Text and UI:** Instrument Sans, variable, weights 400 to 600. Chosen deliberately over Geist or Inter, which read as a Next.js template.
-- **Gujarati:** Hind Vadodara 500, Gujarati subset only, for the demo lines. Devanagari falls back to the system font.
-- **Signatures:** the exact Amsterdam Four outlines from the card PDF (`design/brand/signature-*.svg`), inline.
-- **Licensing:** the card's body font, TT Ramillas, is a paid font, so the site uses EB Garamond and Instrument Sans in its place.
-- **Loading:** fonts come from npm (`@fontsource-variable/eb-garamond`, `@fontsource-variable/instrument-sans`, `@fontsource/hind-vadodara`) and load through `next/font/local`. They're self-hosted and preloaded, with no Google request at build time.
+Two voices only. EB Garamond says the big things; SF Pro says everything else. No italics, no all caps.
 
-| Role | Spec |
-|---|---|
-| H1 (hero) | EB Garamond 400, `clamp(3rem, 1.9rem + 5.6vw, 6.5rem)`, line height .98, letter spacing -0.025em, gold, centred |
-| H2 | EB Garamond 400, `clamp(2.25rem, 1.6rem + 3vw, 4rem)`, line height 1.04, letter spacing -0.02em. Gold on light bands, cream on green, espresso on sand |
-| H3 | EB Garamond 500, 1.5rem, line height 1.15 |
-| Accent line (brand device) | EB Garamond italic 400, `clamp(1.125rem, 1rem + .4vw, 1.375rem)`, between two 32px 1px rules. It replaces small eyebrow labels; never use all caps anywhere |
-| Lead | Instrument Sans 400, `clamp(1.0625rem, 1rem + .3vw, 1.25rem)`, line height 1.55, muted, max 34em |
-| Body | Instrument Sans 400, 1rem, line height 1.6 (17px at 1024px and up) |
-| UI and small | Instrument Sans 500, .875rem; numbers tabular |
-| Stat numbers | EB Garamond 400, `clamp(2.75rem, 2rem + 3vw, 4rem)`, gold |
+- **Wordmark:** the exact blackletter "Metronome" outlines lifted from the card PDF (`design/brand/wordmark.svg`). Use it inline with `fill="currentColor"`. It is for the logo only, never for text.
+- **Headlines:** EB Garamond, upright, 400 or 500. Used for H1, H2, H3 and the big figures.
+- **Text and UI:** SF Pro through `-apple-system`, so iPhones and Macs use the real thing. Apple does not allow SF Pro to be hosted on a website, so Android and Windows get Inter, its closest free match.
+- **Gujarati:** Hind Vadodara 500, limited to Gujarati letters. English words in the same line stay in the text font. Always use the `.gu` class.
+- **Rupee sign:** Garamond's main file has no ₹, so `app/fonts/eb-garamond-rupee.woff2` carries that one character.
+- **Signatures:** the exact Amsterdam Four outlines from the card PDF (`design/brand/signature-*.svg`), inline.
+- **Loading:** Garamond and Hind Vadodara come from npm; Inter and the ₹ sit in `app/fonts` with their licences. All load through `next/font/local`. They're self-hosted, with no Google request at build time.
+
+Every size is a `--t-*` token in `app/globals.css`. Set type with `font: var(--t-...)`; never write a font size in a component.
+
+| Token | Font | Size, phone to desktop | Weight, line height | Use |
+|---|---|---|---|---|
+| `--t-h1` | Garamond | 48 to 108px | 400, 0.98 | the hero headline, once |
+| `--t-h2` | Garamond | 34 to 64px | 400, 1.05 | section headlines |
+| `--t-h3` | Garamond | 24 to 30px | 500, 1.15 | card titles, names |
+| `--t-h4` | SF Pro | 20px | 600, 1.25 | a title inside a card, when one is needed |
+| `--t-h5` | SF Pro | 17px | 600, 1.3 | the line above a headline, booking titles |
+| `--t-h6` | SF Pro | 14px | 600, 1.35 | window titles, names in lists |
+| `--t-stat` | Garamond | 56 to 76px | 400, 1 | big figures and step numbers |
+| `--t-lead` | SF Pro | 18 to 21px | 400, 1.5 | the paragraph under a headline |
+| `--t-body` | SF Pro | 16 to 17px | 400, 1.55 | card text, chat text |
+| `--t-small` | SF Pro | 14px | 400, 1.45 | nav links, footer, window text |
+| `--t-caption` | SF Pro | 12px | 400, 1.4 | footnotes, times, translations, tags (600) |
+| `--t-button` | SF Pro | 16px | 600, 1 | every button |
+
+Headings step down in order and never skip a level.
 
 ## 4. The page, top to bottom
 
@@ -65,9 +79,9 @@ Band order: white, white, canvas, white, ivory, canvas, sand, canvas plus footer
 
 ### 4.1 Header (sticky)
 
-- **Size and background:** 56px tall on mobile, 68px on desktop. White at 88% with a 12px blur, and a 1px hairline along the bottom.
+- **Size and background:** 56px tall on mobile, 68px on desktop. Solid beige (`--sand`) with no line along the bottom, so it blends into the page.
 - **Left:** the wordmark in gold, 22px tall on mobile and 26px on desktop. It links to the top of the page.
-- **Desktop centre links:** How it works, What we build, Pricing (only if pricing is shown), Team. Instrument Sans 14px in ink, with a gold underline on hover.
+- **Desktop centre links:** How it works, What we build, Pricing (only if pricing is shown), Team. Small text (14px) in espresso, with a bronze underline on hover.
 - **Right:** a primary pill. On desktop it reads "Book a free demo". On mobile it reads "WhatsApp" with an icon and has at least a 44px hit area.
 - **No hamburger menu.**
 
@@ -106,8 +120,10 @@ facts (wrap)
 
 The scenario is the salon from voiceAIDemo.
 
-- **Title bar:** three muted dots, then "Glow Studio Salon", then on the right a green dot and "Live call 00:42". The timer ticks.
-- **Bubbles:** Metronome's lines sit on the left on white with a gold hairline; the caller's sit on the right on a sand tint. Each Gujarati line has a muted 12px English translation underneath.
+- **Title bar:** dark glass. The painting behind is blurred and darkened, under a dark green tint. Three Mac buttons (#FF5F57, #FEBC2E, #28C840), "Glow Studio Salon", then on the right a green dot and "Live 00:42". The timer ticks. Every product window uses this bar.
+- **Body:** ivory linen (`public/textures/linen.webp`), the same weave as the green canvas.
+- **Bubbles:** Metronome's lines sit on the left in canvas green; the caller's sit on the right in sand. Each Gujarati line has a 12px English translation underneath. Events are white pills with a green tick.
+  0. Metronome: નમસ્તે, Glow Studio. શું મદદ કરું? (Hello, Glow Studio. How can I help?)
   1. Caller: કાલે સાંજે haircut માટે slot છે? (Any haircut slot tomorrow evening?)
   2. Metronome: હા, સાડા પાંચ વાગ્યે free છે. Book કરી દઉં? (Yes, 5:30 is free. Shall I book it?)
   3. Caller: હા, પ્લીઝ. રમેશ પટેલ. (Yes please. Ramesh Patel.)
@@ -130,7 +146,7 @@ Desktop only. It's a mock, labelled "Sample day" in small muted text. Rows: Call
   - 24×7: answered, with no night shift or overtime to pay for.
 - **Footnote** (13px, muted): Indicative India benchmarks, 2026. Your numbers depend on your call volume.
 
-**Layout:** on mobile the stats stack with gold hairlines between them; on desktop they sit in 3 columns separated by vertical gold hairlines.
+**Layout:** a card rail (see 4.11) on white with ivory cards. Each card holds the figure, then an H3 that says what it measures, then one line of detail. The footnote sits on the left of the arrows.
 
 ### 4.4 How it works (canvas band, `id="how"`)
 
@@ -143,17 +159,7 @@ Desktop only. It's a mock, labelled "Sample day" in small muted text. Rows: Call
   2. **We set it up.** Metronome learns your business and takes calls on your number when you're busy or closed. No new phone, no app to learn.
   3. **You stay in control.** Every call, booking and follow-up lands on your dashboard, with a summary on WhatsApp.
 
-**Styling**
-
-- Step number: EB Garamond italic 48px in gold-on-green.
-- Step title: EB Garamond 500, 26px, cream.
-- Step text: Instrument Sans in cream-muted.
-
-**Layout**
-
-- **Mobile:** steps run vertically, with a 1px gold-on-green line joining the numbers.
-- **Desktop:** 3 columns, with the line running across the top.
-- **Tempo:** at 88px, holding a phone, beside step 3.
+**Layout:** a card rail (see 4.11) on canvas green with darker green cards. Each card holds the step number, an H3 in cream and the text in cream-muted.
 
 ### 4.5 Every call, on the record (white, `id="demo"`)
 
@@ -185,12 +191,12 @@ Desktop only. It's a mock, labelled "Sample day" in small muted text. Rows: Call
 - **H2:** The phone is where we start.
 - **Lead:** Once your calls are handled, we look for the next thing costing you time or money, and build AI for that.
 
-**Layout:** an editorial list, not a grid of identical cards.
+**Layout:** a card rail (see 4.11) on ivory with white cards.
 
-- Each row has a 28px gold line icon, a title in EB Garamond 500 at 24px, one line of text and a status tag.
-- The status tag is Instrument Sans 12px: a green "Live" tag, or an outlined "On request" tag.
-- **Mobile:** 1 column with hairlines between rows.
-- **Desktop:** 2 columns. The first item spans the full width and carries a small waveform illustration.
+- Each card has an H3, one line of text and a status tag at the bottom: a green "Live" tag, or an outlined "On request" tag.
+- The first card, AI receptionist, also carries the small waveform.
+- The last card is canvas green and links to WhatsApp.
+- No icons and no illustrations.
 
 **Items**
 
@@ -225,14 +231,14 @@ This band matches the back of the card, so someone who scanned it sees the same 
 
 All text on this band is espresso.
 
-- **Accent:** Who you'll work with (italic, with espresso rules)
+- **Accent:** Who you'll work with
 - **H2:** Two people, one call away.
 - **Lead:** We're based in Vadodara. We visit, we set it up, and we pick up when you call.
 
 **Layout:** two columns, stacked on mobile.
 
 - The signature SVG in espresso, 56px tall on mobile and 72px on desktop.
-- The name in Instrument Sans 15px, weight 600.
+- The name as an H3.
 - An optional one-line bio.
 - The phone number as a `tel:` link and the email as a `mailto:` link.
 
@@ -247,7 +253,7 @@ All text on this band is espresso.
 
 - Tempo at 120px, centred, ticking.
 - **H2:** Let it ring. Metronome's got it. (cream)
-- **Buttons:** "Book a free demo" with a cream fill and canvas text, and "Call +91 91731 62407" as a cream outline.
+- **Buttons:** "Book a free demo" with a cream fill and canvas text, and "Call +91 91731 62407" as a soft button on the green cloth.
 
 **Footer** (same band, below a 1px gold-on-green rule)
 
@@ -261,7 +267,17 @@ All text on this band is espresso.
 
 - **When:** under 768px only. It slides in once the hero buttons leave the viewport and hides while the final call to action is on screen.
 - **Look:** white at 92% with a blur and a gold top hairline. Padding is 10px by 16px plus the safe-area inset.
-- **Buttons:** two, 48px tall. "WhatsApp" is the canvas primary (flex 1.4); "Call" is an outline button (flex 1).
+- **Buttons:** two, 48px tall. "WhatsApp" is the canvas primary (flex 1.4); "Call" is a soft button (flex 1).
+
+### 4.11 Card rail
+
+Used by 4.3, 4.4 and 4.6 (`components/CardRail.tsx`). The pattern is Apple's product gallery.
+
+- **Heading:** left-aligned, on the same edge as the first card. The other sections stay centred.
+- **Cards:** equal height, 72% of the screen wide on phones (288px at most), 320px on tablets and 372px on desktop. The next card always shows at the edge.
+- **Moving:** swipe, trackpad, keyboard or the two round 44px arrows at the bottom right. Cards snap to the left edge. An arrow fades when there is nothing further that way.
+- **Desktop:** three cards sit side by side from 1000px up, with no arrows.
+- The Team section is not a rail. It stays as two plain cards.
 
 ## 5. Tempo, the mascot (original, inline SVG)
 
@@ -371,8 +387,10 @@ This follows Hertzmann's 1998 method, drawn with pycairo.
 There are only three moving things:
 
 - Tempo's pendulum.
-- The call window's script: bubbles rise 6px and fade in over 300ms, a 700ms typing indicator comes before each Metronome line, and the whole thing loops every 16s.
+- The call window's script: messages arrive at the bottom and push older ones up and out of view at the bar. Dots show before each line. The WhatsApp alert slides in only after the confirmation is sent, then the thread fades and loops.
 - The mobile action bar sliding in.
+
+Card rails move only when the visitor moves them. They never play by themselves.
 
 Rules:
 
@@ -390,8 +408,8 @@ Rules:
 
 **Components**
 
-- **Server components:** everything except the three below.
-- **Client components:** `CallWindow` (the script), `Mascot` (tap and visibility handling) and `MobileBar` (visibility).
+- **Server components:** everything except the ones below.
+- **Client components:** `CallWindow` (the script), `CardRail` (arrows), `Mascot` (tap and visibility handling) and `MobileBar` (visibility).
 
 **Config**
 
@@ -446,3 +464,28 @@ design/brand/      wordmark.svg  signature-anish.svg  signature-shrey.svg   (sou
 2. **Bios:** add a one-line bio for each of you? Default: none.
 3. **Main number:** WhatsApp and the main call button use Anish's number. There's no live demo link yet, so the secondary button reads "See how it works".
 4. **Headline:** "Never miss a beat." Default: use it.
+
+## Cards: pressed-in dishes
+
+- Every content card (stats, steps, services, founders) uses `.dish` in `app/globals.css`: the soft button's look at card size. The card has no colour of its own; light and shade shape it out of the surface behind.
+- Variants: `.dish` on beige (`--sand`), `.dish-green` on the green cloth. Raised is only for main buttons.
+- A dish needs a tinted surface. The hero, sample calls, stats, "The phone is where we start" and team sections all sit on solid beige (`--sand`). No linen texture behind sections: Anish does not like it there. This replaces the older card colours described in sections 4.3 to 4.8.
+- `CardRail` leaves space above and below the cards so scrolling does not cut off their shadows.
+
+## Phone: the first screen melts into the recording page
+
+- `components/Opening.tsx`, portrait phones only. Both screens stand still; scrolling moves a soft beige mist (`--soft`, 40% of the screen) from the bottom up, and the recording page is already in place behind it. After that the page scrolls normally.
+- It never rests halfway: when the finger lifts, it finishes the change, and it lines the recording page up again after a small scroll (up to 20% of the screen).
+- Everything on the recording page fits the visible screen, even with the browser's bars showing, from 320 x 568 up.
+- A call pauses when the first screen comes back over it. Wider screens and reduced motion get a plain scroll.
+
+## Sample calls section (below the hero)
+
+- One full screen (`100svh`) on solid beige. Phone: business strip above the circle, language and voice below it. From 1000px: business on the left, language and voice on the right, circle in the centre.
+- Pressing the circle plays, pauses and continues. While a call plays, a phone hides the choices and the bottom bar and shows the words. A computer keeps the choices, and picking another one starts that call straight away.
+- The blob never moves from the centre. It keeps its size when nobody speaks and for the caller, and grows by up to 18% with the agent's voice: 56% of the circle at rest, 66% at its loudest.
+- The words sit in a window of fixed size and move up like a chat. The line being spoken is in the middle, halfway between the circle and the hint, and older ones fade out above it. A line longer than the window follows the spoken word, so text can never reach the circle or the hint.
+- `components/SampleCalls.tsx` holds the section, `lib/calls.ts` the words. The `recordings` list there says which recordings are ready; each needs an `.mp3` and a `.json` in `public/calls`. A business, language or voice without a recording stays hidden, and shows by itself once its name is in that list.
+- `components/VoiceBlob.tsx` plays `public/video/blob.mp4`. The file holds two pictures, one above the other: the colours on top and the see-through mask below. A normal video file will not work in its place.
+- It moves only while the section is on screen. With reduced motion, or if the phone refuses to play, `public/video/blob.webp` shows instead.
+- `sampleCalls: false` in `lib/site.ts` hides the whole section.

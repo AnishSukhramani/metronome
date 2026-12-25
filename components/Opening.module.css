@@ -1,0 +1,33 @@
+/* --run: how far you scroll while the first screen melts away. --soft: how tall the blurred edge is. */
+.on { --run: 85svh; --soft: 40svh; position: relative; }
+.on::before { content: ""; position: absolute; top: 0; width: 0; height: 100vh; visibility: hidden; }
+
+/* first screen: scrolls to its end, then stays put for --run */
+.on .first { position: relative; z-index: 2; pointer-events: none; }
+.on .first::after, .on .second::after { content: ""; display: block; height: var(--run); }
+.on .pin { position: sticky; top: calc(100vh - var(--first, 100vh)); height: var(--first); }
+.on .lift {
+  padding-bottom: var(--soft); /* the soft edge waits below the first screen until it is needed */
+  /* the change itself happens inside the thickest part of the mist, so the two screens never show through each other */
+  mask-image: linear-gradient(to top, transparent calc(var(--soft) * 0.38), rgba(0, 0, 0, 0.5) calc(var(--soft) * 0.5), #000 calc(var(--soft) * 0.62));
+  will-change: transform;
+}
+.mist { display: none; }
+.on .mist {
+  --haze: 223, 207, 189; /* --sand */
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--soft);
+  background: linear-gradient(rgba(var(--haze), 0), rgba(var(--haze), 0.16) 10%, rgba(var(--haze), 0.6) 24%, rgba(var(--haze), 0.93) 36%, rgb(var(--haze)) 44%, rgb(var(--haze)) 56%, rgba(var(--haze), 0.93) 64%, rgba(var(--haze), 0.6) 76%, rgba(var(--haze), 0.16) 90%, rgba(var(--haze), 0));
+  will-change: transform;
+}
+.on .hold { min-height: calc(100vh - 56px); background: var(--sand); pointer-events: auto; will-change: transform; }
+.on[data-stage="arriving"] .hold { pointer-events: none; }
+.on[data-stage="second"] :is(.lift, .mist) { visibility: hidden; }
+
+/* second screen: waits behind the first one, already lined up with the screen */
+.on .second { position: relative; z-index: 1; margin-top: calc(-100vh - var(--run)); }
+.on .second > * { position: sticky; top: 0; scroll-margin-top: calc(-1 * var(--run)); } /* a link here lands after the change, not before it */

@@ -3,17 +3,26 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const serif = localFont({
-  src: [
-    { path: "../node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2", style: "normal", weight: "400 800" },
-    { path: "../node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2", style: "italic", weight: "400 800" },
-  ],
+  src: "../node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2",
+  weight: "400 800",
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
+const rupee = localFont({
+  src: "./fonts/eb-garamond-rupee.woff2",
+  weight: "400 800",
+  variable: "--font-rupee",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
-  weight: "400 700",
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 });
@@ -24,6 +33,18 @@ const gujarati = localFont({
   variable: "--font-gujarati",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0964-0965, U+0A80-0AFF, U+200C-200D, U+25CC" }],
+});
+
+const hindi = localFont({
+  src: "./fonts/hind-devanagari-500.woff2",
+  weight: "500",
+  variable: "--font-hindi",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0900-0963, U+0966-097F, U+A8E0-A8FF" }],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +66,7 @@ export const viewport: Viewport = { themeColor: "#dfcfbd", colorScheme: "light" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${gujarati.variable}`}>
+    <html lang="en" className={`${serif.variable} ${rupee.variable} ${sans.variable} ${gujarati.variable} ${hindi.variable}`}>
       <body>{children}</body>
     </html>
   );

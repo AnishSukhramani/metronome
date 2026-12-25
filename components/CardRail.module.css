@@ -1,0 +1,54 @@
+.rail { --edge: max(var(--gutter), calc((100% - 1200px) / 2)); --chevron: var(--gold-ink); }
+.green { --chevron: var(--cream); }
+.sand { --chevron: var(--espresso); }
+.sand .note { color: inherit; }
+
+.track {
+  display: flex;
+  gap: 24px;
+  margin: -28px 0 -44px; /* room for the cards' light and shade, which scrolling would cut off */
+  padding: 28px var(--edge) 44px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track > * { flex: 0 0 clamp(232px, 72vw, 288px); scroll-snap-align: start; }
+.track:focus-visible { outline-offset: -2px; border-radius: var(--tile-radius); }
+
+.foot { display: flex; align-items: flex-start; gap: 24px; position: relative; margin-top: 28px; padding: 0 var(--edge); }
+.note { flex: 1; max-width: 44em; font: var(--t-caption); color: var(--muted); text-wrap: pretty; }
+.arrows { display: flex; gap: 18px; margin-left: auto; }
+.arrows[hidden] { display: none; }
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--chevron);
+  cursor: pointer;
+}
+.arrows button:disabled { opacity: 0.4; cursor: default; }
+.arrows button:focus-visible { border-radius: 50%; }
+.back { transform: rotate(180deg); }
+
+@media (min-width: 768px) {
+  .track { gap: 30px; }
+  .track > * { flex-basis: 320px; }
+  .foot { margin-top: 36px; }
+}
+
+@media (min-width: 1000px) {
+  .fits .track { overflow-x: visible; }
+  .fits .track > * { flex: 1 1 0; }
+  .fits .arrows { display: none; }
+}
+
+@media (min-width: 1100px) {
+  .track > * { flex-basis: 372px; }
+}

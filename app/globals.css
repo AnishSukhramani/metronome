@@ -15,25 +15,39 @@
   --hairline: #ece3d1;
   --bronze: #7e5e1e;
   --sand-gold: #6e5016;
-  --serif: var(--font-serif), "EB Garamond", Georgia, serif;
-  --sans: var(--font-sans), system-ui, sans-serif;
-  --gu: var(--font-gujarati), "Noto Sans Gujarati", "Gujarati Sangam MN", var(--sans);
+
+  --serif: var(--font-rupee), var(--font-serif), Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, var(--font-sans), system-ui, sans-serif;
+  --gu: var(--font-gujarati), var(--sans);
+
+  --t-h1: 400 clamp(3rem, 1.6rem + 5.8vw, 6.75rem) / 0.98 var(--serif);
+  --t-h2: 400 clamp(2.125rem, 1.5rem + 2.8vw, 4rem) / 1.05 var(--serif);
+  --t-h3: 500 clamp(1.5rem, 1.375rem + 0.5vw, 1.875rem) / 1.15 var(--serif);
+  --t-h4: 600 1.25rem / 1.25 var(--sans);
+  --t-h5: 600 1.0625rem / 1.3 var(--sans);
+  --t-h6: 600 0.875rem / 1.35 var(--sans);
+  --t-stat: 400 clamp(3.5rem, 3rem + 1.8vw, 4.75rem) / 1 var(--serif);
+  --t-lead: 400 clamp(1.125rem, 1rem + 0.5vw, 1.3125rem) / 1.5 var(--sans);
+  --t-body: 400 1rem / 1.55 var(--sans);
+  --t-small: 400 0.875rem / 1.45 var(--sans);
+  --t-caption: 400 0.75rem / 1.4 var(--sans);
+  --t-button: 600 1rem / 1 var(--sans);
+
   --gutter: 20px;
   --section: 88px;
   --intro-gap: 40px;
   --grid-gap: 12px;
-  --tile-radius: 22px;
+  --tile-radius: 28px;
   --tile-pad: 24px;
-  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(31, 39, 27, 0.12), 0 24px 60px -20px rgba(31, 39, 27, 0.45);
   color-scheme: light;
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 32px; --section: 112px; --intro-gap: 56px; --grid-gap: 16px; --tile-radius: 28px; --tile-pad: 32px; }
+  :root { --gutter: 32px; --section: 112px; --intro-gap: 56px; --grid-gap: 20px; --tile-pad: 32px; }
 }
 
 @media (min-width: 1100px) {
-  :root { --gutter: 48px; --section: 144px; --intro-gap: 72px; --tile-pad: 40px; }
+  :root { --gutter: 48px; --section: 144px; --intro-gap: 72px; --tile-pad: 36px; --t-body: 400 1.0625rem / 1.55 var(--sans); }
 }
 
 * { box-sizing: border-box; }
@@ -48,23 +62,25 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.6;
+  font: var(--t-body);
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   overscroll-behavior: none;
 }
 
-@media (min-width: 1024px) {
-  body { font-size: 1.0625rem; }
-}
-
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
+h1 { font: var(--t-h1); letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font: var(--t-h2); letter-spacing: -0.02em; text-wrap: balance; }
+h3 { font: var(--t-h3); letter-spacing: -0.01em; text-wrap: balance; }
+h4, .h4 { font: var(--t-h4); }
+h5, .h5 { font: var(--t-h5); }
+h6, .h6 { font: var(--t-h6); }
 
 a { color: inherit; }
 
 img, svg { display: block; max-width: 100%; }
+svg { flex-shrink: 0; }
 
 :focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; border-radius: 4px; }
 
@@ -85,4 +101,142 @@ img, svg { display: block; max-width: 100%; }
 }
 .skip:focus { top: 12px; }
 
-.gu { font-family: var(--gu); }
+.gu { font-family: var(--gu); font-weight: 500; }
+
+/* Soft button: no fill and no outline of its own. It is pressed out of whatever it sits on, and only light and shade draw it.
+   Light comes from the top left. --lift is the light side, --shade the dark side, both as "r, g, b". */
+.soft {
+  --lift: 255, 252, 246;
+  --shade: 104, 76, 48;
+  --k-lift: 0.62;
+  --k-shade: 0.3;
+  --size: 1;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  text-shadow: 0 1px 0 rgba(var(--lift), calc(var(--k-lift) * 0.8));
+  -webkit-tap-highlight-color: transparent;
+}
+/* the dish is its own layer, so its edge can melt into the surface while the words stay sharp */
+.soft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(1.1px);
+  background: linear-gradient(150deg, rgba(var(--shade), calc(var(--k-shade) * 0.62)), rgba(var(--shade), calc(var(--k-shade) * 0.16)) 46%, rgba(var(--lift), calc(var(--k-lift) * 0.62)));
+  box-shadow:
+    calc(-5px * var(--size)) calc(-5px * var(--size)) calc(12px * var(--size)) rgba(var(--lift), var(--k-lift)),
+    calc(6px * var(--size)) calc(7px * var(--size)) calc(15px * var(--size)) rgba(var(--shade), var(--k-shade)),
+    inset 2px 2px 5px rgba(var(--shade), calc(var(--k-shade) * 0.5)),
+    inset -2px -2px 5px rgba(var(--lift), calc(var(--k-lift) * 0.75));
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+.soft svg { filter: drop-shadow(0 1px 0 rgba(var(--lift), calc(var(--k-lift) * 0.7))); }
+/* pressing it pushes the dish into the surface */
+.soft:active:not(:disabled)::before {
+  transform: scale(0.98);
+  box-shadow:
+    -1px -1px 3px rgba(var(--lift), var(--k-lift)),
+    1px 1px 3px rgba(var(--shade), calc(var(--k-shade) * 0.6)),
+    inset 5px 6px 12px rgba(var(--shade), calc(var(--k-shade) * 1.25)),
+    inset -4px -4px 10px rgba(var(--lift), var(--k-lift));
+}
+@media (hover: hover) {
+  .soft:hover:not(:disabled):not(:active)::before {
+    box-shadow:
+      calc(-7px * var(--size)) calc(-7px * var(--size)) calc(16px * var(--size)) rgba(var(--lift), var(--k-lift)),
+      calc(8px * var(--size)) calc(10px * var(--size)) calc(20px * var(--size)) rgba(var(--shade), calc(var(--k-shade) * 1.15)),
+      inset 2px 2px 5px rgba(var(--shade), calc(var(--k-shade) * 0.5)),
+      inset -2px -2px 5px rgba(var(--lift), calc(var(--k-lift) * 0.75));
+  }
+}
+.soft-green { --lift: 196, 206, 160; --shade: 10, 16, 6; --k-lift: 0.2; --k-shade: 0.52; text-shadow: 0 1px 1px rgba(10, 16, 6, 0.5); }
+.soft-green svg { filter: drop-shadow(0 1px 1px rgba(10, 16, 6, 0.5)); }
+.soft-small { --size: 0.62; --k-lift: 0.85; }
+.soft-small.soft-green { --k-lift: 0.2; }
+/* Dish: the soft button's look at card size. Nothing to press, so it has no hover or pressed state. */
+.dish {
+  --lift: 255, 253, 248;
+  --shade: 104, 76, 48;
+  --k-lift: 0.56;
+  --k-shade: 0.34;
+  position: relative;
+  isolation: isolate;
+}
+.dish::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(1.1px);
+  background: linear-gradient(150deg, rgba(var(--shade), calc(var(--k-shade) * 0.5)), rgba(var(--shade), calc(var(--k-shade) * 0.14)) 48%, rgba(var(--lift), calc(var(--k-lift) * 0.6)));
+  box-shadow:
+    -8px -8px 20px rgba(var(--lift), var(--k-lift)),
+    9px 11px 26px rgba(var(--shade), calc(var(--k-shade) * 0.8)),
+    inset 4px 5px 13px rgba(var(--shade), calc(var(--k-shade) * 0.5)),
+    inset -4px -5px 13px rgba(var(--lift), calc(var(--k-lift) * 0.75));
+}
+.dish-green { --lift: 196, 206, 160; --shade: 10, 16, 6; --k-lift: 0.17; --k-shade: 0.56; }
+
+/* Raised button: the main action. Same light as .soft, but solid colour and standing up from the surface instead of pressed into it.
+   --halo and --drop belong to the surface behind, --shine and --base to the button itself. */
+.raised {
+  --halo: 255, 252, 246;
+  --k-halo: 0.62;
+  --drop: 70, 56, 30;
+  --k-drop: 0.4;
+  --shine: 222, 232, 180;
+  --k-shine: 0.38;
+  --base: 12, 20, 8;
+  --k-base: 0.42;
+  --size: 1;
+  border: 0;
+  color: var(--cream);
+  background: linear-gradient(150deg, rgba(214, 226, 170, 0.2), rgba(255, 255, 255, 0) 45%, rgba(10, 18, 6, 0.28)), var(--canvas) url(/textures/canvas.webp);
+  background-size: auto, 128px;
+  box-shadow:
+    calc(-5px * var(--size)) calc(-5px * var(--size)) calc(12px * var(--size)) rgba(var(--halo), var(--k-halo)),
+    calc(6px * var(--size)) calc(8px * var(--size)) calc(16px * var(--size)) rgba(var(--drop), var(--k-drop)),
+    inset 1.5px 1.5px 3px rgba(var(--shine), var(--k-shine)),
+    inset -3px -4px 8px rgba(var(--base), var(--k-base));
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.raised-cream {
+  --shine: 255, 255, 255;
+  --k-shine: 0.75;
+  --base: 150, 96, 32;
+  --k-base: 0.3;
+  color: var(--canvas);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(176, 112, 40, 0.2)), var(--cream);
+}
+/* when the surface behind is the green cloth */
+.raised-on-green { --halo: 196, 206, 160; --k-halo: 0.2; --drop: 10, 16, 6; --k-drop: 0.55; }
+.raised-small { --size: 0.62; }
+@media (hover: hover) {
+  .raised:hover:not(:active) {
+    transform: translateY(-1px);
+    box-shadow:
+      calc(-7px * var(--size)) calc(-7px * var(--size)) calc(16px * var(--size)) rgba(var(--halo), var(--k-halo)),
+      calc(8px * var(--size)) calc(12px * var(--size)) calc(22px * var(--size)) rgba(var(--drop), var(--k-drop)),
+      inset 1.5px 1.5px 3px rgba(var(--shine), var(--k-shine)),
+      inset -3px -4px 8px rgba(var(--base), var(--k-base));
+  }
+}
+.raised:active {
+  transform: scale(0.985);
+  box-shadow:
+    -1px -1px 3px rgba(var(--halo), var(--k-halo)),
+    1px 2px 4px rgba(var(--drop), var(--k-drop)),
+    inset 4px 5px 10px rgba(var(--base), calc(var(--k-base) * 1.2)),
+    inset -1px -1px 3px rgba(var(--shine), var(--k-shine));
+}
+@media (prefers-reduced-motion: reduce) { .raised { transition: none; } .raised:hover, .raised:active { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .soft::before { transition: none; } .soft:active:not(:disabled)::before { transform: none; } }
+/* high-contrast settings drop shadows, so give the shape back */
+@media (forced-colors: active) { .soft, .raised { border: 1px solid ButtonText; } .dish { border: 1px solid CanvasText; } }
+@media (prefers-contrast: more) { .soft, .dish { outline: 1px solid currentColor; outline-offset: -1px; } }

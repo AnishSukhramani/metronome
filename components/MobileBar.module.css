@@ -5,7 +5,7 @@
   bottom: 0;
   z-index: 60;
   display: flex;
-  gap: 10px;
+  gap: 14px;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
@@ -25,10 +25,10 @@
   min-height: 48px;
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 600;
+  font: var(--t-button);
 }
-.primary { flex: 1.4; background: var(--canvas); color: var(--cream); }
-.secondary { flex: 1; border: 1px solid var(--gold); color: var(--gold-ink); }
+.primary { flex: 1.4; }
+.secondary { flex: 1; color: var(--espresso); }
 .primary svg, .secondary svg { width: 18px; height: 18px; }
 
 @media (min-width: 768px) { .bar { display: none; } }
